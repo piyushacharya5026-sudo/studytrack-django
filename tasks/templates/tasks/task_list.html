@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyTrack — My Tasks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <div class="flex justify-between items-center border-b pb-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-800">StudyTrack</h1>
+        <p class="text-sm text-slate-500">Logged in as {{ request.user.username }}</p>
+      </div>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="text-sm bg-slate-200 px-3 py-1.5 rounded hover:bg-slate-300">
+          Logout
+        </button>
+      </form>
+    </div>
+
+    <div class="flex gap-2 mb-6 text-sm">
+      <a href="{% url 'task_list' %}" class="px-3 py-1 rounded bg-slate-200">All</a>
+      <a href="?status=pending" class="px-3 py-1 rounded bg-amber-100 text-amber-800">Pending</a>
+      <a href="?status=completed" class="px-3 py-1 rounded bg-emerald-100 text-emerald-800">Completed</a>
+    </div>
+
+    <form method="post" class="space-y-3 mb-8 bg-slate-50 p-4 rounded-lg border">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Add Task
+      </button>
+    </form>
+
+    <div class="space-y-3">
+      {% for task in tasks %}
+        <div class="flex items-center justify-between border p-3 rounded-lg">
+          <div>
+            <p class="font-semibold {% if task.is_completed %}line-through text-slate-400{% endif %}">
+              {{ task.title }}
+            </p>
+            {% if task.description %}
+              <p class="text-sm text-slate-600">{{ task.description }}</p>
+            {% endif %}
+            <p class="text-xs text-slate-500 mt-1">
+              Priority: {{ task.priority }}{% if task.due_date %} | Due: {{ task.due_date }}{% endif %}
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <form method="post" action="{% url 'toggle_task' task.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="text-xs bg-emerald-600 text-white px-2.5 py-1.5 rounded">
+                {% if task.is_completed %}Undo{% else %}Done{% endif %}
+              </button>
+            </form>
+            <form method="post" action="{% url 'delete_task' task.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="text-xs bg-rose-600 text-white px-2.5 py-1.5 rounded">
+                Delete
+              </button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-slate-500 text-center py-6">No tasks yet. Add your first study task above!</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
