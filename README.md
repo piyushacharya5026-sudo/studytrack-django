@@ -15,8 +15,8 @@ A full-stack web application built with **Python**, **Django**, and **Django RES
 
 ## Setup & Run Locally
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com/piyushacharya5026-sudo/studytrack-django.git
+cd studytrack-django
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
